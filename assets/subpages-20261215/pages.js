@@ -72,4 +72,12 @@
     addEventListener('resize',mark);
     mark();
   }
+  // Keep the native link until the dialog and all page handlers are ready.
+  const shortcut = document.querySelector('header .fallback');
+  if (shortcut && typeof panel.showModal === 'function' && typeof panel.close === 'function') {
+    const focused = document.activeElement === shortcut;
+    menu.hidden = false;
+    shortcut.remove();
+    if (focused) menu.focus({preventScroll:true});
+  }
 })();

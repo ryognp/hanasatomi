@@ -27,7 +27,7 @@ header{white-space:nowrap}
 header .brand{line-height:1.35}
 button[hidden]{display:none}
 .skip{position:fixed;z-index:10;top:9px;background:var(--ink);color:var(--accent);padding:8px}
-.fallback{display:inline-block;padding:10px 0 10px 8px;color:var(--accent)}
+.fallback{display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:44px;padding-left:8px;color:var(--accent)}
 .skip{left:10px;transform:translateY(-200%)}
 .skip:focus{transform:none}
 .dismiss{text-align:right;margin-bottom:24px}
