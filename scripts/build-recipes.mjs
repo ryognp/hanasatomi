@@ -87,6 +87,9 @@ export async function build({check=false}={}) {
     if (check) {if (!existsSync(target)||(await readFile(target,'utf8'))!==content) throw new Error('Regenerate '+path);}
     else {await mkdir(dirname(target),{recursive:true});await writeFile(target,content);}
   }
+  // Required after generation and before the workflow can reach FTPS.
+  const {checkFaviconRefs}=await import('./check-favicon-refs.mjs');
+  await checkFaviconRefs(ROOT);
   console.log((check?'Checked ':'Generated ')+data.recipes.length+' recipes and recipe index.');
 }
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) await build({check:process.argv.includes('--check')});
